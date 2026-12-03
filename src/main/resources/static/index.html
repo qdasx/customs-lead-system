@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>外贸客户开发系统</title>
+<link rel="stylesheet" href="/app.css?v=20261202b">
+</head>
+<body>
+
+<!-- 登录 -->
+<div id="login" class="login-wrap">
+  <form class="login-card" id="login-form">
+    <div class="brand">
+      <div class="brand-logo">C</div>
+      <div>
+        <h1>外贸客户开发系统</h1>
+        <p>Customer Development Console</p>
+      </div>
+    </div>
+    <label>账号<input id="login-user" autocomplete="username" placeholder="用户名" required></label>
+    <label>密码<input id="login-pass" type="password" autocomplete="current-password" placeholder="密码" required></label>
+    <button class="btn primary block" type="submit">登录</button>
+    <div class="form-error" id="login-error"></div>
+    <p class="hint">首次部署默认账号 admin / Admin@12345，登录后请立即修改密码。</p>
+  </form>
+</div>
+
+<!-- 主框架 -->
+<div id="shell" class="shell" hidden>
+  <aside class="sidebar">
+    <div class="side-brand"><span class="dot"></span> 外贸客户开发</div>
+    <nav id="nav">
+      <a href="#/dashboard" data-page="dashboard">概览</a>
+      <a href="#/customers" data-page="customers" data-perm="api:customer:read">客户资源</a>
+      <a href="#/mail" data-page="mail" data-perm="api:mail:read">邮件营销</a>
+      <a href="#/trade" data-page="trade" data-perm="api:trade:read">海关数据</a>
+      <a href="#/system" data-page="system" data-perm="api:user:manage,api:audit:read,api:role:manage">系统管理</a>
+    </nav>
+    <div class="side-user">
+      <div class="avatar" id="side-avatar">A</div>
+      <div class="meta">
+        <strong id="side-name">-</strong>
+        <span id="side-role">-</span>
+      </div>
+      <button class="link" id="btn-logout">退出</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h2 id="page-title">概览</h2>
+        <p id="page-sub" class="sub"></p>
+      </div>
+      <div class="top-actions" id="top-actions"></div>
+    </header>
+    <section id="view" class="view"></section>
+  </main>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast" class="toast" hidden></div>
+<script src="/app.js?v=20261202b"></script>
+</body>
+</html>

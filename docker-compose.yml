@@ -1,0 +1,67 @@
+version: "3.9"
+
+# 本地一键起依赖：MySQL + Redis + RabbitMQ + MinIO
+# 用法：
+#   docker compose up -d
+#   然后把 application.properties 里 profile 切到 mysql，并设 app.cache.type=redis、app.mq.enabled=true、app.storage.type=minio
+# 注意：这里的密码只用于本地开发，线上必须换成环境变量注入。
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: customs-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root123456
+      MYSQL_DATABASE: customs
+      TZ: Asia/Shanghai
+    ports:
+      - "3306:3306"
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./db/schema-mysql.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-proot123456"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: customs-redis
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: customs-rabbit
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: customs
+      RABBITMQ_DEFAULT_PASS: customs123
+    volumes:
+      - rabbit-data:/var/lib/rabbitmq
+
+  minio:
+    image: minio/minio:latest
+    container_name: customs-minio
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin123
+    volumes:
+      - minio-data:/data
+
+volumes:
+  mysql-data:
+  redis-data:
+  rabbit-data:
+  minio-data:

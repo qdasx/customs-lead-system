@@ -1,0 +1,19 @@
+target/
+data/
+*.log
+*.err
+*.mv.db
+*.mv.db.bak*
+*.trace.db
+
+# browser / UI test artifacts
+.edge-debug/
+cdp-*.js
+cdp-*.png
+uitest.*
+
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
